@@ -96,6 +96,16 @@ public class EventController {
         return ResponseEntity.ok(eventRepository.save(event));
     }
 
+    @GetMapping("")
+    public List<Event> getEvents() {
+        try {
+            return eventService.getEvents();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     @GetMapping("/mine")
     public List<Event> getEvents(Authentication auth) {
         try {

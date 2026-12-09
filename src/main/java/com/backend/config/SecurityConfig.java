@@ -31,7 +31,8 @@ public class SecurityConfig {
                         // 1. Add this line to allow the browser's "pre-flight" check
                         .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/", "/error", "/actuator/health").permitAll()
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/login","/auth/register").permitAll()
+                        .requestMatchers("/auth/me").authenticated()
                         .requestMatchers("/api/events", "/api/events/**").authenticated()
                         .requestMatchers("/uploads/**").permitAll()
                         .anyRequest().authenticated()
