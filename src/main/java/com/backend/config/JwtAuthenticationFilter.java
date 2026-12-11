@@ -36,8 +36,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         System.out.println(">>> FILTER START: Checking path: " + path);
 
         // 1. THE BYPASS: If it's an auth path, just let it go to the Controller!
-        if (path.contains("/auth")) {
-            System.out.println(">>> BYPASS: Path is /auth, skipping JWT check.");
+        if (path.equals("/auth/login") || path.equals("/auth/register")) {
             filterChain.doFilter(request, response);
             return;
         }
